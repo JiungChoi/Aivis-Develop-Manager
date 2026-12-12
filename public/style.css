@@ -1,55 +1,17 @@
 :root {
-  /* ── AIVIS Design Tokens v1 — 다크 프리미엄 ──────────────────────
-     Develop-Manager 예외: --accent 는 탈채도 시안(신문 아이덴티티). 나머지 동일. */
-
-  /* 배경 4층위 + sunken */
-  --bg-0: #0A0A0C;      /* 앱 베이스 */
-  --bg-1: #111113;      /* 서피스: 스티키 헤더 */
-  --bg-2: #17171A;      /* 카드 */
-  --bg-3: #1D1D21;      /* 엘리베이티드: 호버 행, 토스트 */
-  --bg-sunken: #0E0E10; /* 인풋 내부 */
-
-  --border-1: rgba(255,255,255,0.07);  /* 기본 헤어라인 */
-  --border-2: rgba(255,255,255,0.12);  /* 인터랙티브 기본, 카드 호버 */
-  --border-3: rgba(255,255,255,0.18);  /* active/선택만 */
-
-  --text-1: #EDEDEF;  /* 제목, 주요 값 */
-  --text-2: #A0A0A8;  /* 본문 보조, 라벨 */
-  --text-3: #6B6B74;  /* 메타, placeholder, 비활성 */
-
-  /* 단일 액센트(탈채도 시안) + 상태색 (info 는 accent 재사용) */
-  --accent: #56B8D8;  --accent-hover: #74C6E1;
-  --accent-bg: rgba(86,184,216,0.12);  --accent-border: rgba(86,184,216,0.35);
-  --on-accent: #06171E;  /* 액센트 배경 위 텍스트 */
-
-  --ok: #4CC38A;     --ok-bg: rgba(76,195,138,0.12);    --ok-border: rgba(76,195,138,0.30);
-  --warn: #E3B341;   --warn-bg: rgba(227,179,65,0.12);  --warn-border: rgba(227,179,65,0.30);
-  --danger: #E5646E; --danger-bg: rgba(229,100,110,0.12); --danger-border: rgba(229,100,110,0.30);
-
-  /* radius (4종 엄수) */
-  --r-sm: 6px; --r-md: 10px; --r-lg: 12px; --r-full: 999px;
-
-  /* 그림자는 오버레이 전용 (카드 그림자·컬러 글로우 없음) */
-  --shadow-overlay: 0 8px 24px rgba(0,0,0,0.4);
-
-  /* 모션 */
-  --dur-1: 100ms; --dur-2: 150ms; --dur-3: 200ms;
-  --ease: cubic-bezier(0.25,0.1,0.25,1);
-
-  /* 타이포 */
-  --serif: 'Noto Serif KR', serif;
-  --sans: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif;
-  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  /* ── Develop-Manager 앱 고유 토큰 ─────────────────────────────────
+     코어(색·반경·그림자·모션·--font·--mono·z-index)는 @aivis/ui-tokens tokens.css,
+     탈채도 시안 액센트는 <html data-brand="dev"> 브랜드 레이어(README 매핑 'Dev-Manager'). 여기엔 패키지에 없는 것만. */
+  --serif: 'Noto Serif KR', serif;  /* 신문 아이덴티티 세리프 — 앱 고유 */
+  --sans: var(--font);              /* v1 이름 별칭(패키지 --font = Pretendard 우선 스택) */
+  --tabs-bg: rgba(17,17,19,0.82);   /* 스티키 탭: bg-1 82% + blur */
+  --ok-bg-hover: rgba(76,195,138,0.20);
+  --danger-bg-hover: rgba(229,100,110,0.20);
 }
 
-* { box-sizing: border-box; }
-html { font-size: 16px; }
-body {
-  margin: 0; background: var(--bg-0);
-  color: var(--text-1); font-family: var(--sans);
-  font-size: 14px; line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
+/* 리셋·box-sizing·body 기본(배경·색·폰트·antialias)·reduced-motion 은 패키지 base.css(base-layer.css).
+   아래는 앱 고유 본문 리듬(14px / 1.6)만 덮는다. */
+body { font-size: 14px; line-height: 1.6; }
 .paper { max-width: 720px; margin: 0 auto; padding: 0 22px 72px; }
 
 /* Masthead — 정제된 신문 마스트헤드 */
@@ -61,12 +23,11 @@ body {
 .live.on { color: var(--ok); animation: pulse 2s ease-in-out infinite; }
 .live.off { color: var(--text-3); }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
-@media (prefers-reduced-motion: reduce) { .live.on { animation: none; } }
 
 /* Tabs */
-.tabs { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; padding: 12px 0; border-bottom: 1px solid var(--border-1); position: sticky; top: 0; background: rgba(17,17,19,0.82); backdrop-filter: blur(12px); z-index: 5; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; padding: 12px 0; border-bottom: 1px solid var(--border-1); position: sticky; top: 0; background: var(--tabs-bg); backdrop-filter: blur(12px); z-index: 5; }
 .tabs a { color: var(--text-2); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: var(--r-sm); transition: color var(--dur-1) var(--ease), background var(--dur-2) var(--ease); }
-.tabs a:hover { color: var(--text-1); background: rgba(255,255,255,0.06); }
+.tabs a:hover { color: var(--text-1); background: var(--white-6); }
 .tabs a.active { color: var(--on-accent); background: var(--accent); font-weight: 500; }
 
 /* Content */
@@ -74,21 +35,21 @@ main { padding: 28px 0; }
 .loading { color: var(--text-2); text-align: center; padding: 60px 0; }
 
 /* Loading skeleton */
-.skel { background: rgba(255,255,255,0.05); border-radius: var(--r-sm); animation: shimmer 1.6s ease-in-out infinite; }
+.skel { background: var(--white-5); border-radius: var(--r-sm); animation: shimmer 1.6s ease-in-out infinite; }
 .s-line { height: 24px; margin: 10px 0 24px; }
 .s-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; background: none; animation: none; }
-.s-tiles span { display: block; height: 84px; border-radius: var(--r-md); background: rgba(255,255,255,0.05); animation: shimmer 1.6s ease-in-out infinite; }
+.s-tiles span { display: block; height: 84px; border-radius: var(--r-md); background: var(--white-5); animation: shimmer 1.6s ease-in-out infinite; }
 .s-card { height: 160px; margin-top: 24px; border-radius: var(--r-md); }
 @keyframes shimmer { 0%, 100% { opacity: 0.5; } 50% { opacity: 0.85; } }
-@media (prefers-reduced-motion: reduce) { .skel, .s-tiles span { animation: none; } }
 
-/* Keyboard focus visibility */
-.tabs a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent-border); outline-offset: 2px; }
+/* Keyboard focus: 패키지 base :focus-visible(2px --focus-ring) 사용 */
 
 /* Serif accents — masthead h1 · .lead · h2.section 3곳만 */
 .lead { font-family: var(--serif); font-size: 20px; line-height: 1.6; margin: 0 0 26px; color: var(--text-1); }
 h2.section { font-family: var(--serif); font-size: 20px; font-weight: 600; margin: 36px 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-1); color: var(--text-1); letter-spacing: -0.01em; }
 h2.section:first-child { margin-top: 4px; }
+/* Inline lucide icon (base.css makes svg block; headings need it inline) */
+.ico { display: inline-block; vertical-align: -1px; margin-right: 8px; }
 
 /* Card */
 .card { background: var(--bg-2); border: 1px solid var(--border-1); border-radius: var(--r-md); padding: 20px; margin: 14px 0; }
@@ -99,7 +60,7 @@ h2.section:first-child { margin-top: 4px; }
 /* Live git strip (projects) */
 .git { margin-top: 12px; padding: 12px 0 2px; border-top: 1px solid var(--border-1); }
 .gitmeta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-.gb { font-size: 11px; font-weight: 500; font-family: var(--mono); color: var(--text-2); background: rgba(255,255,255,0.06); border: 1px solid var(--border-1); padding: 2px 8px; border-radius: var(--r-full); }
+.gb { font-size: 11px; font-weight: 500; font-family: var(--mono); color: var(--text-2); background: var(--white-6); border: 1px solid var(--border-1); padding: 2px 8px; border-radius: var(--r-full); }
 .gb.warn { color: var(--warn); background: var(--warn-bg); border-color: var(--warn-border); }
 .gb.ci-passing { color: var(--ok); background: var(--ok-bg); border-color: var(--ok-border); }
 .gb.ci-failing { color: var(--danger); background: var(--danger-bg); border-color: var(--danger-border); }
@@ -121,11 +82,11 @@ h2.section:first-child { margin-top: 4px; }
 
 /* Inline approve/decline actions */
 .acts { display: flex; gap: 10px; padding: 12px 0 2px; }
-.btn { flex: 1; font-family: var(--sans); font-size: 14px; font-weight: 500; padding: 9px 14px; border-radius: var(--r-sm); border: 1px solid var(--border-2); cursor: pointer; transition: background var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease), opacity var(--dur-1) var(--ease); }
+.btn { flex: 1; font-family: var(--sans); font-size: 14px; font-weight: 500; line-height: normal; /* base button{font:inherit} 가 body 1.6 을 물려줘 36→42px 커지는 것 방지 */ padding: 9px 14px; border-radius: var(--r-sm); border: 1px solid var(--border-2); cursor: pointer; transition: background var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease), opacity var(--dur-1) var(--ease); }
 .btn.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
 .btn.no { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
-.btn.ok:hover { background: rgba(76,195,138,0.20); }
-.btn.no:hover { background: rgba(229,100,110,0.20); }
+.btn.ok:hover { background: var(--ok-bg-hover); }
+.btn.no:hover { background: var(--danger-bg-hover); }
 .btn:disabled { opacity: 0.45; cursor: default; }
 
 /* Badges */
@@ -134,7 +95,7 @@ h2.section:first-child { margin-top: 4px; }
 .b-progress { background: var(--accent-bg); color: var(--accent); }
 .b-waiting { background: var(--warn-bg); color: var(--warn); }
 .b-blocked { background: var(--danger-bg); color: var(--danger); }
-.b-cancelled { background: rgba(255,255,255,0.06); color: var(--text-2); }
+.b-cancelled { background: var(--white-6); color: var(--text-2); }
 
 /* Stats card + sparkline */
 .statcard { padding: 16px 20px; }
@@ -152,7 +113,6 @@ h2.section:first-child { margin-top: 4px; }
 .lp-int { color: var(--text-3); font-size: 12px; font-family: var(--mono); }
 .lp-count { margin-top: 8px; font-size: 20px; font-weight: 600; color: var(--text-1); font-variant-numeric: tabular-nums; }
 .lp-last { margin-top: 6px; font-size: 12px; color: var(--text-3); }
-@media (prefers-reduced-motion: reduce) { .lp-state.run { animation: none; } }
 
 /* Stat tiles */
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 10px 0 28px; }
@@ -178,7 +138,6 @@ h2.section:first-child { margin-top: 4px; }
 .foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--text-3); font-size: 13px; padding-top: 24px; border-top: 1px solid var(--border-1); }
 
 @media (max-width: 560px) {
-  html { font-size: 16px; }
   .masthead { padding: 48px 0 22px; }
   .masthead h1 { font-size: 28px; }
   .tiles, .s-tiles, .stages { grid-template-columns: repeat(2, 1fr); }

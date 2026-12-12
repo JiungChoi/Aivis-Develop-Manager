@@ -3,6 +3,8 @@ const STATUS_LABEL = {
   blocked: '막힘', cancelled: '미사용',
 };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// lucide "triangle-alert" (16px, currentColor) — replaces the emoji in the decision heading.
+const ICON_ALERT = '<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
 const badge = (status) => `<span class="badge b-${status}">${STATUS_LABEL[status] ?? status}</span>`;
 const relTime = (iso) => {
   if (!iso) return '';
@@ -145,8 +147,8 @@ const views = {
         <div class="tile"><div class="n">${pendingApprovals.length}</div><div class="l">승인 대기</div></div>
       </div>
       ${statsCard()}
-      <h2 class="section">⚠ 지금 내가 결정할 것</h2>
-      <div class="card">${decide || '<div class="empty">결정 대기 중인 승인이 없습니다 🎉</div>'}</div>
+      <h2 class="section">${ICON_ALERT}지금 내가 결정할 것</h2>
+      <div class="card">${decide || '<div class="empty">결정 대기 중인 승인이 없습니다</div>'}</div>
       <h2 class="section">최근 진행</h2>
       <ul class="timeline">
         ${BOARD.activity.slice(0, 3).map((a) => `<li><div class="d">${esc(a.date)}</div><div class="t">${esc(a.text)}</div></li>`).join('')}

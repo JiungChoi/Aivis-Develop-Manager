@@ -1,0 +1,4 @@
+/* 패키지 base.css(리셋·body·링크·포커스·reduced-motion·공용 키프레임)를 캐스케이드 레이어로 넣는다.
+   레이어 밖(style.css) 규칙이 특이도와 무관하게 이기므로 base 의 a:hover 밑줄·색이 .tabs a 를 덮지 않는다
+   ([hidden]·reduced-motion 의 !important 는 레이어에서도 유지). */
+@import url('/vendor/ui-tokens/dist/base.css') layer(aivis-base);

@@ -6,14 +6,17 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/server.js",
-    "dev": "tsc && node --watch dist/server.js"
+    "dev": "tsc && node --watch dist/server.js",
+    "sync:tokens": "sh scripts/sync-tokens.sh",
+    "lint:tokens": "node node_modules/@aivis/ui-tokens/scripts/lint-tokens.mjs public/index.html public/app.js public/style.css public/base-layer.css --ext .css,.html,.js"
   },
   "dependencies": {
+    "@aivis/ui-tokens": "github:JiungChoi/Aivis-UI-Tokens#v1.1.1",
     "express": "^4.19.2"
   },
   "devDependencies": {
-    "typescript": "^5.6.0",
     "@types/express": "^4.17.21",
-    "@types/node": "^20.14.0"
+    "@types/node": "^20.14.0",
+    "typescript": "^5.6.0"
   }
 }

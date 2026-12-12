@@ -1,13 +1,15 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-brand="dev">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AIVIS · 개발 현황</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <!-- @aivis/ui-tokens (scripts/sync-tokens.sh -> /vendor/ui-tokens): self-hosted Pretendard + tokens, base as a cascade layer -->
+  <link rel="stylesheet" href="/vendor/ui-tokens/fonts/fonts.css" />
+  <link rel="stylesheet" href="/vendor/ui-tokens/dist/tokens.css" />
+  <link rel="stylesheet" href="/base-layer.css" />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>

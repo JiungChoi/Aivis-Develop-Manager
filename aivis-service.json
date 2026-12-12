@@ -16,10 +16,6 @@
     "file": "package.json",
     "jsonKey": "version"
   },
-  "backup": {
-    "dir": "data",
-    "glob": "approvals.json"
-  },
   "logs": [
     {
       "name": "dev-loop",

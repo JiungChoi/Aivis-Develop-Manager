@@ -1,0 +1,35 @@
+{
+  "$schema": "../Aivis-Agentd/schema/aivis-service.schema.json",
+  "schema": 1,
+  "name": "develop-manager",
+  "displayName": "개발 매니저",
+  "kind": "launchd",
+  "description": "자율 개발 루프(scheduler.sh)와 승인 서버(:4500). 끄기 = 자율 루프 정지.",
+  "port": 4500,
+  "healthPath": "/health",
+  "labels": {
+    "primary": [
+      "com.aivis.dev-loop"
+    ]
+  },
+  "versionSource": {
+    "file": "package.json",
+    "jsonKey": "version"
+  },
+  "backup": {
+    "dir": "data",
+    "glob": "approvals.json"
+  },
+  "logs": [
+    {
+      "name": "dev-loop",
+      "path": "~/Library/Logs/aivis-dev-loop.log"
+    },
+    {
+      "name": "manager",
+      "path": "~/Library/Logs/aivis-manager.log"
+    }
+  ],
+  "openUrl": "http://127.0.0.1:4500/",
+  "notes": ":4500 서버는 dev-loop.sh 가 nohup 으로 띄운 자식 프로세스 — 라벨 bootout 후에도 남을 수 있다."
+}
